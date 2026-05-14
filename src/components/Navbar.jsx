@@ -25,7 +25,7 @@ const Navbar = () => {
           whileHover={{ scale: 1.05 }}
           className="text-xl md:text-2xl font-black tracking-[0.4em] text-white"
         >
-          TOP <span className="text-green-400">ZMART</span>
+          TOP <span className="text-green-400">Zee</span>
         </motion.h1>
 
         {/* DESKTOP LINKS */}

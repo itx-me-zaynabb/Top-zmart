@@ -1,12 +1,20 @@
+/* eslint-disable react-hooks/purity */
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 
 const RING1 = ["🛒", "🍕", "🍎"];
 const RING2 = ["🥐", "🧁", "🥩", "🌽"];
 const RING3 = ["🧄", "🍊", "🥚"];
 
 // ================= ORBIT RING =================
-function OrbitRing({ size, duration, items, reverse = false, itemSize = 30 }) {
+function OrbitRing({
+  size,
+  duration,
+  items,
+  reverse = false,
+  itemSize = 34,
+  depth = 0,
+}) {
   return (
     <motion.div
       className="absolute rounded-full"
@@ -14,8 +22,12 @@ function OrbitRing({ size, duration, items, reverse = false, itemSize = 30 }) {
         width: size,
         height: size,
         border: "1px solid rgba(255,255,255,0.08)",
+        transformStyle: "preserve-3d",
+        transform: `translateZ(${depth}px)`,
       }}
-      animate={{ rotate: reverse ? -360 : 360 }}
+      animate={{
+        rotate: reverse ? -360 : 360,
+      }}
       transition={{
         duration,
         repeat: Infinity,
@@ -38,16 +50,30 @@ function OrbitRing({ size, duration, items, reverse = false, itemSize = 30 }) {
               height: itemSize,
               left: x,
               top: y,
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              backdropFilter: "blur(10px)",
+              background: "rgba(255,255,255,0.08)",
+              border: "1px solid rgba(255,255,255,0.12)",
+              backdropFilter: "blur(16px)",
+              boxShadow:
+                "0 0 25px rgba(255,255,255,0.08), inset 0 0 20px rgba(255,255,255,0.05)",
               fontSize: itemSize * 0.52,
             }}
-            animate={{ rotate: reverse ? 360 : -360 }}
+            animate={{
+              rotate: reverse ? 360 : -360,
+              y: [0, -8, 0],
+            }}
             transition={{
-              duration,
-              repeat: Infinity,
-              ease: "linear",
+              rotate: {
+                duration,
+                repeat: Infinity,
+                ease: "linear",
+              },
+              y: {
+                duration: 3 + i,
+                repeat: Infinity,
+              },
+            }}
+            whileHover={{
+              scale: 1.15,
             }}
           >
             {emoji}
@@ -58,97 +84,43 @@ function OrbitRing({ size, duration, items, reverse = false, itemSize = 30 }) {
   );
 }
 
-// ================= MAGNETIC TEXT =================
-function MagneticLetter({ char, delay }) {
-  const ref = useRef(null);
-
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const sx = useSpring(x, { stiffness: 260, damping: 18 });
-  const sy = useSpring(y, { stiffness: 260, damping: 18 });
-
-  useEffect(() => {
-    const move = (e) => {
-      if (!ref.current) return;
-
-      const rect = ref.current.getBoundingClientRect();
-
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-
-      const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
-
-      if (dist < 80) {
-        x.set((e.clientX - cx) * 0.3);
-        y.set((e.clientY - cy) * 0.3);
-      } else {
-        x.set(0);
-        y.set(0);
-      }
-    };
-
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
-  }, []);
+// ================= FLOATING TEXT =================
+function FloatingText() {
+  const words = [
+    "SMART SHOPPING",
+    "FRESH GROCERY",
+    "PREMIUM BAKERY",
+    "HOT PIZZA",
+    "FUTURISTIC STORE",
+    "LUXURY EXPERIENCE",
+  ];
 
   return (
-    <motion.span
-      ref={ref}
-      style={{ x: sx, y: sy, display: "inline-block" }}
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay }}
-    >
-      {char === " " ? "\u00A0" : char}
-    </motion.span>
-  );
-}
-
-function MagneticText({ text }) {
-  return (
-    <span className="inline-flex flex-wrap justify-center">
-      {text.split("").map((ch, i) => (
-        <MagneticLetter key={i} char={ch} delay={i * 0.03} />
-      ))}
-    </span>
-  );
-}
-
-// ================= GLITCH TEXT =================
-function GlitchText({ text }) {
-  const [g, setG] = useState(false);
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setG(true);
-      setTimeout(() => setG(false), 150);
-    }, 3500);
-
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <span className="relative inline-block">
-      {text}
-
-      {g && (
-        <>
-          <span
-            className="absolute inset-0 text-green-400/70"
-            style={{ transform: "translateX(-2px)" }}
-          >
-            {text}
-          </span>
-          <span
-            className="absolute inset-0 text-red-400/60"
-            style={{ transform: "translateX(2px)" }}
-          >
-            {text}
-          </span>
-        </>
-      )}
-    </span>
+    <div className="absolute bottom-8 left-0 w-full overflow-hidden z-[12]">
+      <motion.div
+        animate={{
+          x: ["0%", "-100%"],
+        }}
+        transition={{
+          duration: 25,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+        className="
+          flex
+          whitespace-nowrap
+          gap-16
+          text-[clamp(1.5rem,4vw,4rem)]
+          font-black
+          uppercase
+          text-white/[0.06]
+        "
+      >
+        {[...words, ...words].map((word, i) => (
+          <span key={i}>✦ {word}</span>
+        ))}
+      </motion.div>
+    </div>
   );
 }
 
@@ -157,15 +129,20 @@ export default function Hero() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const rotX = useSpring(useTransform(mouseY, [0, 800], [3, -3]), {
-    stiffness: 50,
-    damping: 20,
+  // 3D rotation
+  const rotateX = useSpring(useTransform(mouseY, [0, 800], [10, -10]), {
+    stiffness: 80,
+    damping: 25,
   });
 
-  const rotY = useSpring(useTransform(mouseX, [0, 1400], [-3, 3]), {
-    stiffness: 50,
-    damping: 20,
+  const rotateY = useSpring(useTransform(mouseX, [0, 1400], [-10, 10]), {
+    stiffness: 80,
+    damping: 25,
   });
+
+  // glow follow
+  const glowX = useTransform(mouseX, [0, 1400], [-120, 120]);
+  const glowY = useTransform(mouseY, [0, 800], [-80, 80]);
 
   useEffect(() => {
     const move = (e) => {
@@ -174,82 +151,433 @@ export default function Hero() {
     };
 
     window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
+
+    return () => {
+      window.removeEventListener("mousemove", move);
+    };
   }, []);
 
   return (
-    <section className="relative h-screen overflow-hidden bg-black flex items-center justify-center px-4">
-      {/* BACKGROUND IMAGE (mobile optimized) */}
+    <section
+      className="
+        relative
+        min-h-screen
+        overflow-hidden
+        bg-black
+        flex
+        items-center
+        justify-center
+        px-4
+      "
+    >
+      {/* ================= BACKGROUND IMAGE ================= */}
+
       <motion.img
         src="/images/cart2.webp"
-        className="absolute inset-0 w-full h-full object-cover opacity-60 scale-105"
-        animate={{ scale: [1, 1.03, 1] }}
-        transition={{ duration: 10, repeat: Infinity }}
+        className="
+          absolute
+          inset-0
+          w-full
+          h-full
+          object-cover
+          opacity-40
+          scale-110
+        "
+        animate={{
+          scale: [1.08, 1.14, 1.08],
+        }}
+        transition={{
+          duration: 14,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
       />
 
-      <div className="absolute inset-0 bg-black/50" />
+      {/* overlay */}
+      <div className="absolute inset-0 bg-black/65 z-[1]" />
 
-      {/* ORBIT WRAPPER (RESPONSIVE FIX) */}
+      {/* gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black z-[2]" />
+
+      {/* ================= GRID ================= */}
+
+      <div
+        className="absolute inset-0 opacity-[0.05] z-[2]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.08) 1px,transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
+
+      {/* ================= GLOWS ================= */}
+
+      {/* mouse glow */}
       <motion.div
         style={{
-          rotateX: rotX,
-          rotateY: rotY,
-          transformPerspective: 1000,
+          x: glowX,
+          y: glowY,
         }}
         className="
           absolute
-          top-1/2 left-1/2
-          -translate-x-1/2 -translate-y-1/2
-          flex items-center justify-center
-          w-[320px] sm:w-[450px] md:w-[650px]
-          h-[320px] sm:h-[450px] md:h-[650px]
+          w-[500px]
+          h-[500px]
+          rounded-full
+          bg-green-400/20
+          blur-[140px]
+          z-[2]
+        "
+      />
+
+      {/* red glow */}
+      <div
+        className="
+          absolute
+          bottom-[-120px]
+          right-[-100px]
+          w-[400px]
+          h-[400px]
+          bg-red-500/20
+          blur-[140px]
+          rounded-full
+          z-[2]
+        "
+      />
+
+      {/* orange glow */}
+      <div
+        className="
+          absolute
+          top-[-100px]
+          left-[-80px]
+          w-[350px]
+          h-[350px]
+          bg-orange-500/20
+          blur-[140px]
+          rounded-full
+          z-[2]
+        "
+      />
+
+      {/* ================= PARTICLES ================= */}
+
+      {[...Array(25)].map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute w-1.5 h-1.5 bg-white/30 rounded-full"
+          style={{
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
+          }}
+          animate={{
+            y: [0, -100],
+            opacity: [0, 1, 0],
+            scale: [0.5, 1.2, 0.5],
+          }}
+          transition={{
+            duration: 4 + Math.random() * 5,
+            repeat: Infinity,
+            delay: Math.random() * 5,
+          }}
+        />
+      ))}
+
+      {/* ================= MAIN 3D SYSTEM ================= */}
+
+      <motion.div
+        style={{
+          rotateX,
+          rotateY,
+          transformPerspective: 1800,
+          transformStyle: "preserve-3d",
+        }}
+        className="
+          absolute
+          top-1/2
+          left-1/2
+          -translate-x-1/2
+          -translate-y-1/2
+          w-[320px]
+          h-[320px]
+          sm:w-[500px]
+          sm:h-[500px]
+          md:w-[760px]
+          md:h-[760px]
+          flex
+          items-center
+          justify-center
+          z-[5]
         "
       >
-        <OrbitRing size={260} duration={18} items={RING1} itemSize={28} />
+        {/* OUTER */}
         <OrbitRing
-          size={360}
-          duration={28}
+          size={window.innerWidth < 640 ? 280 : 540}
+          duration={40}
+          items={RING3}
+          itemSize={window.innerWidth < 640 ? 24 : 32}
+          depth={-120}
+        />
+
+        {/* MIDDLE */}
+        <OrbitRing
+          size={window.innerWidth < 640 ? 210 : 390}
+          duration={24}
           items={RING2}
           reverse
-          itemSize={26}
+          itemSize={window.innerWidth < 640 ? 28 : 36}
+          depth={40}
         />
-        <OrbitRing size={460} duration={40} items={RING3} itemSize={24} />
-      </motion.div>
 
-      {/* CONTENT */}
-      <motion.div
-        style={{ rotateX: rotX, rotateY: rotY }}
-        className="relative z-10 text-center"
-      >
-        <h1 className="text-white font-black uppercase leading-tight">
-          <div className="text-4xl sm:text-6xl md:text-8xl">
-            <MagneticText text="SMART" />
-          </div>
+        {/* INNER */}
+        <OrbitRing
+          size={window.innerWidth < 640 ? 140 : 250}
+          duration={16}
+          items={RING1}
+          itemSize={window.innerWidth < 640 ? 32 : 42}
+          depth={120}
+        />
 
+        {/* ================= CENTER CORE ================= */}
+
+        <motion.div
+          animate={{
+            scale: [1, 1.08, 1],
+            rotate: [0, 180, 360],
+          }}
+          transition={{
+            scale: {
+              duration: 4,
+              repeat: Infinity,
+            },
+            rotate: {
+              duration: 20,
+              repeat: Infinity,
+              ease: "linear",
+            },
+          }}
+          className="
+            absolute
+            w-[110px]
+            h-[110px]
+            sm:w-[170px]
+            sm:h-[170px]
+            rounded-full
+            border
+            border-white/10
+            bg-white/5
+            backdrop-blur-3xl
+            shadow-[0_0_80px_rgba(74,222,128,0.25)]
+            overflow-hidden
+          "
+        >
+          {/* inner glow */}
+          <div className="absolute inset-0 bg-gradient-to-br from-green-400/20 to-transparent" />
+
+          {/* rotating border */}
+          <motion.div
+            animate={{
+              rotate: -360,
+            }}
+            transition={{
+              duration: 18,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className="
+              absolute
+              inset-3
+              rounded-full
+              border
+              border-dashed
+              border-white/10
+            "
+          />
+
+          {/* icon */}
           <div
-            className="text-transparent text-4xl sm:text-6xl md:text-8xl"
-            style={{ WebkitTextStroke: "1px rgba(255,255,255,0.3)" }}
+            className="
+              absolute
+              inset-0
+              flex
+              items-center
+              justify-center
+              text-white
+              text-3xl
+              sm:text-5xl
+            "
           >
-            <GlitchText text="SHOPPING" />
+            ⚡
           </div>
-        </h1>
-
-        <p className="mt-6 text-white/60 max-w-md mx-auto text-sm sm:text-base">
-          Grocery, Bakery & Pizza Experience Reimagined With Futuristic Motion
-        </p>
-
-        <div className="mt-8 flex gap-3 justify-center flex-wrap">
-          <button className="px-6 py-3 bg-white text-black rounded-full text-sm font-bold">
-            Explore
-          </button>
-          <button className="px-6 py-3 border border-white/20 text-white/70 rounded-full text-sm">
-            Menu
-          </button>
-        </div>
+        </motion.div>
       </motion.div>
 
-      {/* bottom fade */}
-      <div className="absolute bottom-0 w-full h-24 bg-gradient-to-t from-black to-transparent" />
+      {/* ================= CONTENT ================= */}
+
+      <motion.div
+        style={{
+          rotateX,
+          rotateY,
+        }}
+        className="relative z-[10] text-center px-4"
+      >
+        <motion.h1
+          initial={{
+            opacity: 0,
+            y: 100,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: 1,
+          }}
+          className="
+            text-white
+            uppercase
+            font-black
+            leading-[0.85]
+            tracking-tight
+          "
+          style={{
+            fontSize: "clamp(3.5rem,10vw,9rem)",
+          }}
+        >
+          SMART
+          <br />
+          <span
+            className="text-transparent"
+            style={{
+              WebkitTextStroke: "1.5px rgba(255,255,255,0.35)",
+            }}
+          >
+            SHOPPING
+          </span>
+        </motion.h1>
+
+        {/* subtitle */}
+        <motion.p
+          initial={{
+            opacity: 0,
+            y: 30,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.4,
+          }}
+          className="
+            mt-6
+            sm:mt-8
+            max-w-xl
+            mx-auto
+            text-white/60
+            text-sm
+            sm:text-lg
+            leading-relaxed
+          "
+        >
+          Futuristic grocery, bakery & pizza experience with cinematic
+          interaction, immersive motion, and next-generation visual depth.
+        </motion.p>
+
+        {/* buttons */}
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 30,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.7,
+          }}
+          className="
+            mt-8
+            sm:mt-10
+            flex
+            flex-wrap
+            justify-center
+            gap-4
+          "
+        >
+          {/* explore */}
+          <motion.button
+            onClick={() => {
+              document
+                .getElementById("categories")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+            whileHover={{
+              scale: 1.08,
+              boxShadow: "0 0 40px rgba(74,222,128,0.45)",
+            }}
+            whileTap={{
+              scale: 0.96,
+            }}
+            className="
+              px-7
+              sm:px-8
+              py-3
+              sm:py-4
+              rounded-full
+              bg-white
+              text-black
+              font-bold
+              uppercase
+              tracking-widest
+              text-sm
+            "
+          >
+            Explore
+          </motion.button>
+
+          {/* menu */}
+          <motion.button
+            onClick={() => {
+              document
+                .getElementById("categories")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+            whileHover={{
+              scale: 1.05,
+              borderColor: "rgba(255,255,255,0.4)",
+            }}
+            whileTap={{
+              scale: 0.96,
+            }}
+            className="
+              px-7
+              sm:px-8
+              py-3
+              sm:py-4
+              rounded-full
+              border
+              border-white/15
+              text-white/70
+              uppercase
+              tracking-widest
+              text-sm
+              backdrop-blur-xl
+              bg-white/[0.03]
+            "
+          >
+            View Menu
+          </motion.button>
+        </motion.div>
+      </motion.div>
+
+      {/* ================= FLOATING TEXT ================= */}
+
+      <FloatingText />
+
+      {/* ================= BOTTOM FADE ================= */}
+
+      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-black to-transparent z-[20]" />
     </section>
   );
 }
