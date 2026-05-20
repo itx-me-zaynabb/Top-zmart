@@ -1,65 +1,99 @@
-/* ===========================
-   Categories.jsx
-=========================== */
-
+/* eslint-disable react-hooks/purity */
 import { motion } from "framer-motion";
 
-const categories = [
+const groceryItems = [
   {
-    title: "Grocery",
-    subtitle: "Fresh Smart Essentials",
-    img: "/images/furustic grocery.jfif",
-    glow: "from-green-500/30",
-    border: "hover:border-green-400/40",
+    title: "Fresh Fruits",
+    desc: "Organic apples, oranges, bananas and tropical freshness.",
+    img: "/images/fruits.webp",
+    glow: "from-green-400/20 to-lime-300/10",
   },
 
   {
-    title: "Bakery",
-    subtitle: "Warm & Sweet Experience",
+    title: "Farm Vegetables",
+    desc: "Healthy green vegetables directly from premium farms.",
+    img: "/images/veg.webp",
+    glow: "from-emerald-400/20 to-green-500/10",
+  },
+
+  {
+    title: "Daily Essentials",
+    desc: "Luxury grocery essentials for smart everyday living.",
+    img: "/images/essentials.webp",
+    glow: "from-yellow-300/20 to-orange-400/10",
+  },
+
+  {
+    title: "Fresh Dairy",
+    desc: "Milk, butter, cheese and creamy healthy products.",
+    img: "/images/cheese.webp",
+    glow: "from-blue-300/20 to-cyan-400/10",
+  },
+
+  {
+    title: "Bakery Items",
+    desc: "Warm breads, soft pastries and premium baked items.",
     img: "/images/bread.webp",
-    glow: "from-orange-300/30",
-    border: "hover:border-orange-300/40",
+    glow: "from-orange-300/20 to-yellow-400/10",
   },
 
   {
-    title: "Pizza",
-    subtitle: "Hot & Cinematic Flavors",
-    img: "/images/pizza.webp",
-    glow: "from-red-500/30",
-    border: "hover:border-red-400/40",
+    title: "Healthy Snacks",
+    desc: "Crispy healthy snacks with modern grocery experience.",
+    img: "/images/snacks.webp",
+    glow: "from-pink-400/20 to-red-400/10",
+  },
+
+  {
+    title: "Organic Products",
+    desc: "Eco-friendly premium organic lifestyle grocery products.",
+    img: "/images/products.webp",
+    glow: "from-lime-300/20 to-green-400/10",
+  },
+
+  {
+    title: "Smart Basket",
+    desc: "Futuristic grocery shopping with premium smart packaging.",
+    img: "/images/grocery basket.webp",
+    glow: "from-purple-400/20 to-indigo-500/10",
   },
 ];
 
-const Categories = () => {
-  // 🔥 smooth scroll to groceries section
-  const handleExplore = () => {
-    const groceriesSection = document.getElementById("groceries");
+const floatingTags = [
+  "Fresh Fruits",
+  "Organic Vegetables",
+  "Luxury Grocery",
+  "Healthy Dairy",
+  "Daily Essentials",
+  "Smart Shopping",
+  "Farm Fresh",
+  "Premium Quality",
+];
 
-    if (groceriesSection) {
-      groceriesSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  };
-
+const Groceries = () => {
   return (
     <section
-      id="categories"
-      className="relative overflow-hidden bg-black py-20 sm:py-24 lg:py-32 text-white"
+      id="groceries"
+      className="
+        relative
+        overflow-hidden
+        bg-[#040404]
+        py-24 sm:py-32
+        text-white
+      "
     >
-      {/* BACKGROUND */}
+      {/* ================= BACKGROUND ================= */}
 
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] h-[500px] sm:h-[700px] bg-white/5 blur-[140px] sm:blur-[180px] rounded-full" />
+      {/* cinematic glow */}
+      <div className="absolute -top-40 -left-32 w-[450px] h-[450px] bg-green-500/15 blur-[140px] rounded-full" />
 
-      <div className="absolute -top-40 -left-24 w-72 sm:w-[450px] h-72 sm:h-[450px] bg-green-500/10 blur-[120px] rounded-full" />
+      <div className="absolute -bottom-40 -right-32 w-[450px] h-[450px] bg-orange-500/10 blur-[140px] rounded-full" />
 
-      <div className="absolute -bottom-40 -right-24 w-72 sm:w-[450px] h-72 sm:h-[450px] bg-red-500/10 blur-[120px] rounded-full" />
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-white/[0.03] blur-[180px] rounded-full" />
 
-      {/* GRID */}
-
+      {/* futuristic grid */}
       <div
-        className="absolute inset-0 opacity-[0.05]"
+        className="absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
             "linear-gradient(rgba(255,255,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.08) 1px,transparent 1px)",
@@ -67,9 +101,8 @@ const Categories = () => {
         }}
       />
 
-      {/* PARTICLES */}
-
-      {[...Array(12)].map((_, i) => (
+      {/* particles */}
+      {[...Array(22)].map((_, i) => (
         <motion.div
           key={i}
           className="absolute w-1.5 h-1.5 rounded-full bg-white/30"
@@ -78,33 +111,83 @@ const Categories = () => {
             top: `${Math.random() * 100}%`,
           }}
           animate={{
-            y: [0, -80, 0],
+            y: [0, -120],
             opacity: [0, 1, 0],
+            scale: [0.5, 1.2, 0.5],
           }}
           transition={{
-            duration: 5 + Math.random() * 3,
+            duration: 5 + Math.random() * 5,
             repeat: Infinity,
-            delay: Math.random() * 4,
+            delay: Math.random() * 5,
           }}
         />
       ))}
 
-      {/* HEADING */}
+      {/* floating grocery images */}
+
+      <motion.img
+        src="/images/fruits.webp"
+        className="
+          absolute
+          top-12
+          left-4 sm:left-10
+          w-28 sm:w-40
+          opacity-[0.12]
+          rounded-full
+          pointer-events-none
+        "
+        animate={{
+          y: [0, -25, 0],
+          rotate: [0, 8, -8, 0],
+        }}
+        transition={{
+          duration: 10,
+          repeat: Infinity,
+        }}
+      />
+
+      <motion.img
+        src="/images/veg.webp"
+        className="
+          absolute
+          bottom-20
+          right-4 sm:right-12
+          w-32 sm:w-48
+          opacity-[0.12]
+          rounded-full
+          pointer-events-none
+        "
+        animate={{
+          y: [0, 30, 0],
+          rotate: [0, -10, 10, 0],
+        }}
+        transition={{
+          duration: 12,
+          repeat: Infinity,
+        }}
+      />
+
+      {/* ================= HEADER ================= */}
 
       <div className="relative z-10 text-center px-5 sm:px-6">
         <motion.span
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="uppercase tracking-[0.3em] sm:tracking-[0.4em] text-[10px] sm:text-xs text-white/50"
+          className="
+            uppercase
+            tracking-[0.4em]
+            text-[10px] sm:text-xs
+            text-green-200/70
+          "
         >
-          Premium Shopping Universe
+          Futuristic Grocery Experience
         </motion.span>
 
         <motion.h2
           initial={{
             opacity: 0,
-            y: 80,
+            y: 100,
           }}
           whileInView={{
             opacity: 1,
@@ -114,14 +197,20 @@ const Categories = () => {
             duration: 1,
           }}
           viewport={{ once: true }}
-          className="mt-5 sm:mt-6 uppercase font-black leading-[0.9] tracking-tight"
+          className="
+            mt-6
+            uppercase
+            font-black
+            leading-[0.9]
+            tracking-tight
+          "
           style={{
-            fontSize: "clamp(2.8rem,10vw,7rem)",
+            fontSize: "clamp(3rem,8vw,7rem)",
           }}
         >
-          Explore
+          Smart
           <br />
-          Worlds
+          Groceries
         </motion.h2>
 
         <motion.p
@@ -137,22 +226,71 @@ const Categories = () => {
             delay: 0.2,
           }}
           viewport={{ once: true }}
-          className="mt-6 sm:mt-8 max-w-2xl mx-auto text-white/60 text-sm sm:text-base lg:text-lg leading-relaxed"
+          className="
+            mt-8
+            max-w-3xl
+            mx-auto
+            text-white/60
+            text-sm sm:text-base lg:text-lg
+            leading-relaxed
+          "
         >
-          Enter futuristic grocery, bakery and pizza environments crafted with
-          cinematic visuals, luxury motion design and immersive interaction.
+          Discover cinematic grocery shopping with floating visuals, futuristic
+          layers, premium fresh products and immersive luxury interaction design
+          crafted for next-generation shopping experiences.
         </motion.p>
       </div>
 
-      {/* CARDS */}
+      {/* ================= MOVING TAGS ================= */}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 mt-16 sm:mt-20 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
-        {categories.map((item, index) => (
+      <div className="relative z-10 mt-12 overflow-hidden">
+        <motion.div
+          animate={{
+            x: ["0%", "-100%"],
+          }}
+          transition={{
+            duration: 24,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="
+            flex
+            gap-14 sm:gap-20
+            whitespace-nowrap
+            uppercase
+            text-[11px] sm:text-sm
+            tracking-[0.3em]
+            text-green-100/40
+          "
+        >
+          {[...floatingTags, ...floatingTags].map((tag, i) => (
+            <span key={i}>✦ {tag}</span>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* ================= CARDS ================= */}
+
+      <div
+        className="
+          relative z-10
+          max-w-7xl
+          mx-auto
+          px-5 sm:px-6
+          mt-20
+          grid
+          grid-cols-1
+          sm:grid-cols-2
+          xl:grid-cols-4
+          gap-6 sm:gap-8
+        "
+      >
+        {groceryItems.map((item, i) => (
           <motion.div
-            key={index}
+            key={i}
             initial={{
               opacity: 0,
-              y: 100,
+              y: 120,
             }}
             whileInView={{
               opacity: 1,
@@ -160,105 +298,159 @@ const Categories = () => {
             }}
             transition={{
               duration: 0.8,
-              delay: index * 0.12,
+              delay: i * 0.1,
             }}
             viewport={{ once: true }}
             whileHover={{
-              y: -10,
-              scale: 1.02,
+              y: -12,
+              scale: 1.03,
+              rotateX: -5,
+              rotateY: 5,
             }}
-            className={`group relative overflow-hidden rounded-[28px] sm:rounded-[35px] border border-white/10 ${item.border} bg-white/[0.04] backdrop-blur-2xl min-h-[450px] sm:min-h-[520px] lg:min-h-[620px]`}
+            className="
+              group
+              relative
+              overflow-hidden
+              rounded-[32px]
+              border
+              border-white/10
+              bg-white/[0.04]
+              backdrop-blur-2xl
+              min-h-[470px]
+            "
+            style={{
+              transformStyle: "preserve-3d",
+              perspective: "1200px",
+            }}
           >
-            {/* GLOW */}
-
+            {/* glow */}
             <div
-              className={`absolute inset-0 bg-gradient-to-b ${item.glow} to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700 blur-3xl`}
+              className={`
+                absolute inset-0
+                bg-gradient-to-b
+                ${item.glow}
+                opacity-0
+                group-hover:opacity-100
+                blur-3xl
+                transition-all
+                duration-700
+              `}
             />
 
-            {/* IMAGE */}
-
-            <motion.div
-              animate={{
-                scale: [1, 1.05, 1],
-              }}
-              transition={{
-                duration: 10,
-                repeat: Infinity,
-              }}
-              className="absolute inset-0"
-            >
-              <img
+            {/* image */}
+            <div className="relative h-[280px] overflow-hidden">
+              <motion.img
                 src={item.img}
                 alt={item.title}
-                className="w-full h-full object-cover scale-110 opacity-80"
+                className="
+                  w-full
+                  h-full
+                  object-cover
+                "
+                whileHover={{
+                  scale: 1.12,
+                  rotate: 2,
+                }}
+                transition={{
+                  duration: 0.7,
+                }}
               />
-            </motion.div>
 
-            {/* OVERLAY */}
+              {/* overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+              {/* orb */}
+              <motion.div
+                animate={{
+                  scale: [1, 1.2, 1],
+                }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                }}
+                className="
+                  absolute
+                  top-5
+                  right-5
+                  w-20
+                  h-20
+                  rounded-full
+                  bg-white/10
+                  blur-2xl
+                "
+              />
 
-            {/* ORB */}
+              {/* light line */}
+              <motion.div
+                animate={{
+                  opacity: [0.2, 0.6, 0.2],
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                }}
+                className="
+                  absolute
+                  top-0
+                  left-6
+                  w-2
+                  h-36
+                  bg-white/20
+                  blur-xl
+                  rounded-full
+                "
+              />
+            </div>
 
-            <motion.div
-              animate={{
-                y: [0, -20, 0],
-                x: [0, 10, 0],
-              }}
-              transition={{
-                duration: 6,
-                repeat: Infinity,
-              }}
-              className="absolute top-6 sm:top-8 right-6 sm:right-8 w-20 sm:w-24 h-20 sm:h-24 rounded-full bg-white/10 blur-2xl"
-            />
-
-            {/* ROTATING RING */}
-
-            <motion.div
-              animate={{
-                rotate: 360,
-              }}
-              transition={{
-                duration: 14,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="absolute top-5 sm:top-6 left-5 sm:left-6 w-16 sm:w-20 h-16 sm:h-20 rounded-full border border-white/10"
-            />
-
-            {/* CONTENT */}
-
-            <div className="relative z-20 h-full flex flex-col justify-end p-6 sm:p-8 md:p-10">
-              <span className="text-5xl sm:text-6xl md:text-7xl font-black text-white/20">
-                0{index + 1}
-              </span>
-
-              <h3 className="mt-4 text-2xl sm:text-3xl md:text-4xl font-black uppercase">
+            {/* content */}
+            <div className="relative z-10 p-6 sm:p-7">
+              <h3
+                className="
+                  text-2xl sm:text-3xl
+                  font-black
+                  tracking-tight
+                "
+              >
                 {item.title}
               </h3>
 
-              <p className="mt-4 text-white/60 leading-relaxed text-sm sm:text-base">
-                {item.subtitle}
+              <p
+                className="
+                  mt-4
+                  text-white/60
+                  leading-relaxed
+                  text-sm sm:text-base
+                "
+              >
+                {item.desc}
               </p>
 
-              {/* BUTTON */}
-
               <motion.button
-                onClick={handleExplore}
                 whileHover={{
                   scale: 1.05,
+                  boxShadow: "0 0 35px rgba(74,222,128,0.35)",
                 }}
                 whileTap={{
                   scale: 0.95,
                 }}
-                className="mt-7 sm:mt-8 w-fit px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border border-white/15 bg-white/10 backdrop-blur-md text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.2em] hover:bg-white hover:text-black duration-500"
+                className="
+                  mt-7
+                  px-6
+                  py-3
+                  rounded-full
+                  bg-white
+                  text-black
+                  uppercase
+                  text-xs
+                  tracking-[0.25em]
+                  font-bold
+                "
               >
-                Explore
+                Add To Cart
               </motion.button>
             </div>
 
-            {/* SHINE */}
-
+            {/* shine */}
             <motion.div
               initial={{
                 x: "-120%",
@@ -269,35 +461,161 @@ const Categories = () => {
               transition={{
                 duration: 1,
               }}
-              className="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"
+              className="
+                absolute
+                top-0
+                left-0
+                w-32
+                h-full
+                bg-gradient-to-r
+                from-transparent
+                via-white/20
+                to-transparent
+                skew-x-12
+              "
             />
           </motion.div>
         ))}
       </div>
 
-      {/* MOVING TEXT */}
+      {/* ================= BIG MOVING TEXT ================= */}
 
-      <div className="relative z-10 mt-20 sm:mt-24 overflow-hidden">
+      <div className="relative z-10 mt-24 overflow-hidden">
         <motion.div
           animate={{
             x: ["0%", "-100%"],
           }}
           transition={{
-            duration: 26,
+            duration: 30,
             repeat: Infinity,
             ease: "linear",
           }}
-          className="flex whitespace-nowrap gap-14 sm:gap-20 text-[clamp(1.5rem,6vw,6rem)] font-black uppercase text-white/[0.05]"
+          className="
+            flex
+            whitespace-nowrap
+            gap-20
+            text-[clamp(2rem,6vw,6rem)]
+            font-black
+            uppercase
+            text-white/[0.05]
+          "
         >
           {[...Array(6)].map((_, i) => (
-            <span key={i}>✦ Grocery ✦ Bakery ✦ Pizza ✦ Smart Shopping ✦</span>
+            <span key={i}>
+              ✦ Fresh Fruits ✦ Organic Vegetables ✦ Smart Grocery ✦
+            </span>
           ))}
         </motion.div>
       </div>
 
+      {/* ================= FOOTER NOTE ================= */}
+
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: 50,
+        }}
+        whileInView={{
+          opacity: 1,
+          y: 0,
+        }}
+        transition={{
+          duration: 1,
+        }}
+        viewport={{ once: true }}
+        className="
+          relative z-10
+          mt-20
+          flex
+          justify-center
+          px-5
+        "
+      >
+        <div
+          className="
+            relative
+            overflow-hidden
+            max-w-4xl
+            w-full
+            rounded-[35px]
+            border
+            border-white/10
+            bg-white/[0.04]
+            backdrop-blur-2xl
+            p-8 sm:p-10
+          "
+        >
+          <div className="absolute -top-20 -right-20 w-60 h-60 bg-green-400/10 blur-[120px] rounded-full" />
+
+          <motion.div
+            animate={{
+              x: ["-100%", "220%"],
+            }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className="
+              absolute
+              top-0
+              left-0
+              w-40
+              h-full
+              bg-gradient-to-r
+              from-transparent
+              via-white/10
+              to-transparent
+              skew-x-12
+            "
+          />
+
+          <motion.div
+            animate={{
+              rotate: [0, 10, -10, 0],
+              scale: [1, 1.1, 1],
+            }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+            }}
+            className="text-5xl"
+          >
+            🛒
+          </motion.div>
+
+          <h3
+            className="
+              mt-6
+              text-3xl sm:text-5xl
+              font-black
+              uppercase
+              leading-tight
+            "
+          >
+            Freshness Meets
+            <span className="text-green-300"> Innovation</span>
+          </h3>
+
+          <p
+            className="
+              mt-6
+              text-white/60
+              leading-relaxed
+              text-sm sm:text-lg
+            "
+          >
+            Premium grocery products designed with futuristic shopping
+            aesthetics, immersive visuals, cinematic interaction and luxury
+            modern motion experience.
+          </p>
+        </div>
+      </motion.div>
+
+      {/* bottom fade */}
       <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-black to-transparent" />
     </section>
   );
 };
 
-export default Categories;
+export default Groceries;
