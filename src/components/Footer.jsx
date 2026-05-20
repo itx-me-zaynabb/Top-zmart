@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { motion } from "framer-motion";
 import { NavLink } from "react-router-dom";
 
@@ -20,10 +21,10 @@ export default function Footer() {
   return (
     <footer className="relative bg-[#030303] overflow-hidden border-t border-white/8">
       {/* Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-green-500/8 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-150 h-50 bg-green-500/8 blur-[120px] rounded-full pointer-events-none" />
 
       {/* Big bg text */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 text-[8rem] md:text-[14rem] font-white uppercase text-white/[0.025] select-none pointer-events-none leading-none">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 text-[8rem] md:text-[14rem] font-white uppercase text-white/2.5 select-none pointer-events-none leading-none">
         TOPZEE
       </div>
 
@@ -32,7 +33,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-black font-black">
+              <div className="w-9 h-9 rounded-xl bg-linear-to-br from-green-400 to-emerald-600 flex items-center justify-center text-black font-black">
                 Z
               </div>
               <span className="text-2xl font-white tracking-[.3em]">
