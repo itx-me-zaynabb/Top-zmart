@@ -36,7 +36,7 @@ export default function Footer() {
               <div className="w-9 h-9 rounded-xl bg-linear-to-br from-green-400 to-emerald-600 flex items-center justify-center text-black font-black">
                 Z
               </div>
-              <span className="text-2xl font-white tracking-[.3em]">
+              <span className="text-white-2xl font-white tracking-[.3em]">
                 TOP <span className="text-green-400">ZEE</span>
               </span>
             </div>
