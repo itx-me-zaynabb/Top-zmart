@@ -23,7 +23,7 @@ export default function Footer() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-green-500/8 blur-[120px] rounded-full pointer-events-none" />
 
       {/* Big bg text */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 text-[8rem] md:text-[14rem] font-black uppercase text-white/[0.025] select-none pointer-events-none leading-none">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 text-[8rem] md:text-[14rem] font-white uppercase text-white/[0.025] select-none pointer-events-none leading-none">
         TOPZEE
       </div>
 
@@ -35,7 +35,7 @@ export default function Footer() {
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-black font-black">
                 Z
               </div>
-              <span className="text-2xl font-black tracking-[.3em]">
+              <span className="text-2xl font-white tracking-[.3em]">
                 TOP <span className="text-green-400">ZEE</span>
               </span>
             </div>
@@ -85,7 +85,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="pt-8 border-t border-white/8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-white/30 text-xs tracking-widest">
-            © 2025 TOP ZEE SMART MART. ALL RIGHTS RESERVED.
+            © TOP ZEE SMART MART. ALL RIGHTS RESERVED.
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
