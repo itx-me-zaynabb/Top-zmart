@@ -18,18 +18,18 @@ export default function App() {
     <BrowserRouter>
       <MartCursor />
       <Navbar />
-      <Footer />
-      <Stats />
-      <AppPromo />
-      <DealsStrip />
-      <Testimonials />
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/grocery" element={<Grocery />} />
         <Route path="/bakery" element={<Bakery />} />
         <Route path="/pizza" element={<Pizza />} />
+        <Route path="/stats" element={<Stats />} />{" "}
+        <Route path="/apppromo" element={<AppPromo />} />{" "}
+        <Route path="/deals" element={<DealsStrip />} />{" "}
+        <Route path="/testimonials" element={<Testimonials />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   );
 }
