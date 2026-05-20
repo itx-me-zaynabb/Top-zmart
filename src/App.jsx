@@ -8,10 +8,9 @@ import Bakery from "./components/BakerySection";
 import Pizza from "./components/PizzaSection";
 import MartCursor from "./pages/MartCursor";
 import Footer from "./components/Footer";
-import Stats from "./components/Stats";
-import AppPromo from "./components/AppPromo";
-import DealsStrip from "./components/DealsStrip";
-import Testimonials from "./components/Testimonials";
+
+// New combined page
+import Highlights from "./pages/Highlights";
 
 export default function App() {
   return (
@@ -24,11 +23,11 @@ export default function App() {
         <Route path="/grocery" element={<Grocery />} />
         <Route path="/bakery" element={<Bakery />} />
         <Route path="/pizza" element={<Pizza />} />
-        <Route path="/stats" element={<Stats />} />{" "}
-        <Route path="/apppromo" element={<AppPromo />} />{" "}
-        <Route path="/deals" element={<DealsStrip />} />{" "}
-        <Route path="/testimonials" element={<Testimonials />} />
+
+        {/* Combined route */}
+        <Route path="/highlights" element={<Highlights />} />
       </Routes>
+
       <Footer />
     </BrowserRouter>
   );
